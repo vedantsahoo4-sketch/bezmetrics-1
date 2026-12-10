@@ -51,6 +51,6 @@ The repository includes a Render Blueprint in `render.yaml`. To publish the app,
 
 A sales amount column is required. The app recognizes common names such as `Total_Sales`, `Revenue`, `Sales`, `Amount`, `Order Total`, and `Total Revenue`. If no sales amount is present, it calculates `Quantity × Unit Price` when both columns exist. Product, category, order ID, and date columns are optional; including them enables more complete charts and KPIs. Column names can use spaces, underscores, or capitalization.
 
-Rows with blank or non-numeric sales amounts are excluded and reported. Negative sales values are rejected. Dates that cannot be read are excluded from time charts while remaining in other calculations. The upload limit is 10 MB. The app keeps the current upload on the local machine under `instance/uploads/` for the active browser session.
+Rows with blank or non-numeric sales amounts are excluded and reported. Negative sales values are rejected. Dates that cannot be read are excluded from time charts while remaining in other calculations. The upload limit is 10 MB. When running locally, the app keeps the current upload under `instance/uploads/` for the active browser session. On Render, uploaded CSVs are sent to and stored temporarily on the app server and may be deleted when the service restarts or redeploys; avoid uploading sensitive data.
 
 Chart.js and the optional Google Fonts are loaded from their public CDNs, so charts and those fonts need an internet connection; the Flask calculations run locally.
