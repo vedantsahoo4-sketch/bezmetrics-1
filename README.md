@@ -43,6 +43,10 @@ A beginner-friendly Flask application for exploring sales CSV files. BizMetrics 
 
 6. Open `http://127.0.0.1:5000` in your browser. Select **Upload data**, choose your CSV, then open the dashboard, statistics, and insights pages. Press **Ctrl+C** in PowerShell to stop the server.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `render.yaml`. To publish the app, sign in to [Render](https://render.com), create a **Blueprint** from this GitHub repository, and approve the `bizmetrics` web service. Render installs the packages and deploys the app; the generated `BIZMETRICS_SECRET_KEY` protects Flask sessions. The free service may sleep when idle, and uploaded CSV files are temporary and can be removed when the service restarts or redeploys.
+
 ## CSV format
 
 A sales amount column is required. The app recognizes common names such as `Total_Sales`, `Revenue`, `Sales`, `Amount`, `Order Total`, and `Total Revenue`. If no sales amount is present, it calculates `Quantity × Unit Price` when both columns exist. Product, category, order ID, and date columns are optional; including them enables more complete charts and KPIs. Column names can use spaces, underscores, or capitalization.
